@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Segment Result</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+<body>
+  <div class="detail-container">
+    <a class="back-link" href="moisture-result.html">← Back to Results</a>
+    <div id="detail-hero" class="detail-hero">
+      <div class="detail-hero-inner">
+        <h1 id="seg-range">0–5 m</h1>
+        <p id="seg-value" class="large-value">18%</p>
+        <p id="seg-verdict" class="verdict">Verdict</p>
+      </div>
+      <div id="seg-date" class="detail-date">2026-01-10</div>
+    </div>
+
+    <div class="detail-card">
+      <h2>Recommendation</h2>
+      <p id="seg-rec">Water immediately</p>
+    </div>
+  </div>
+
+  <script>
+    function q(name) { return new URLSearchParams(location.search).get(name); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = q('id');
+      let history = [];
+      try { history = JSON.parse(localStorage.getItem('moistureHistory')) || []; } catch(e){ history = []; }
+
+      if (!history.length) {
+        history = [{ id: 1, range: "0–5 m", value: 18, rec: "Water immediately", date: "2026-01-10", img: "images/cracked.png" }];
+      }
+
+      const entry = history.find(h => String(h.id) === String(id)) || history[0];
+
+      document.getElementById('seg-range').innerText = entry.range;
+      document.getElementById('seg-value').innerText = entry.value + '%';
+      document.getElementById('seg-rec').innerText = entry.rec;
+      document.getElementById('seg-date').innerText = entry.date;
+      const hero = document.getElementById('detail-hero');
+      hero.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.32), rgba(0,0,0,0.12)), url(${entry.img})`;
+      document.getElementById('seg-verdict').innerText = entry.value < 20 ? 'Too dry — water recommended' : 'Moisture acceptable';
+    });
+  </script>
+</body>
+</html>

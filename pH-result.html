@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>All pH Results</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+<body>
+  <div class="results-page">
+    <a class="back-link" href="pH.html">← Back to pH</a>
+    <h1 class="page-title">📊 pH Results (every 5 m)</h1>
+
+    <div id="results-grid" class="results-grid"></div>
+
+    <p class="small-note">Click any card to view the full segment result.</p>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let history = [];
+      try { history = JSON.parse(localStorage.getItem('phHistory')) || []; } catch(e){ history = []; }
+
+      if (!history.length) {
+        history = [
+          { id: 1, range: "0–5 m", value: 5.3, rec: "Apply agricultural lime", date: "2026-01-10", img: "images/lime.png" },
+          { id: 2, range: "5–10 m", value: 5.6, rec: "Lime recommended", date: "2026-01-09", img: "images/lime.png" }
+        ];
+      }
+
+      const grid = document.getElementById('results-grid');
+      grid.innerHTML = '';
+
+      history.forEach(h => {
+        const card = document.createElement('a');
+        card.className = 'result-card';
+        card.href = `ph-detail.html?id=${encodeURIComponent(h.id)}`;
+        card.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.30), rgba(0,0,0,0.12)), url(${h.img})`;
+        card.innerHTML = `
+          <div class="result-card-inner">
+            <div class="range">${h.range}</div>
+            <div class="value">pH ${h.value}</div>
+            <div class="rec">${h.rec}</div>
+            <div class="card-date">${h.date}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

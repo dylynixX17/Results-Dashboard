@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HelioSoil Data Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- Title Screen -->
+<div id="title-screen">
+    <h1>HelioSoil Data Manager</h1>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" class="hidden">
+    <div id="date"></div>
+    <a href="moisture.html" class="panel moisture">
+        <h1>💧 Soil Moisture</h1>
+        <div class="decor">🌾🌱🌳</div>
+    </a>
+    <a href="ph.html" class="panel ph">
+        <h1>⚗️ Soil pH</h1>
+        <div class="decor">🌿🍀🌱</div>
+    </a>
+</div>
+<div id="dashboard" class="full-metrics">
+  <a href="moisture.html" class="panel metric-box moisture">
+    <div class="content"><h1>Soil Moisture</h1></div>
+  </a>
+  <a href="ph.html" class="panel metric-box ph">
+    <div class="content"><h1>Soil pH</h1></div>
+  </a>
+</div>
+<div id="date"></div>
+<main class="history-page">
+  <div id="history-container"></div>
+</main>
+<body class="moisture-page"></body>
+<!-- or class="ph-page" for ph.html -->
+
+<!-- Moisture page -->
+<body class="moisture-page">
+
+<!-- pH page -->
+<body class="ph-page">
+
+    <main class="history-page">
+    <div id="history-container"></div>
+</main>
+<script src="script.js" defer></script>
+
+</body>
+</html>
